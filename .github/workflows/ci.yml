@@ -64,7 +64,7 @@ jobs:
         run: ./tool/coverage.sh
       - name: Upload coverage
         if: runner.os == 'Linux'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: kernel-coverage
           path: packages/mmx_core/coverage/lcov.info
@@ -72,7 +72,7 @@ jobs:
         working-directory: packages/mmx_core
         run: dart run tool/validate_corpus.dart > ../../analytical-corpus.json
       - name: Upload analytical report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: analytical-corpus-${{ matrix.platform }}
           path: analytical-corpus.json
@@ -102,7 +102,7 @@ jobs:
           flutter test test/gpu_renderer_test.dart
           dart run tool/probe_gpu.dart --require-native > '../../gpu-${{ matrix.platform }}.json'
       - name: Upload native adapter capability
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: gpu-capability-${{ matrix.platform }}
           path: gpu-${{ matrix.platform }}.json
@@ -170,7 +170,7 @@ jobs:
           $uninstall = Start-Process -FilePath "$destination/unins000.exe" -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART') -Wait -PassThru
           if ($uninstall.ExitCode -ne 0 -or (Test-Path "$destination/mmx.exe")) { throw 'Uninstall failed' }
       - name: Upload review artifacts (unsigned)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: mmx-${{ matrix.platform }}-${{ github.sha }}
           path: bin/releases/*
