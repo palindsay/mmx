@@ -14,7 +14,7 @@ dependencies:
     sdk: flutter
   mmx_core:
     path: ../../packages/mmx_core
-  path_provider: ^2.1.6
+  path_provider: ^2.1.7
 
 dev_dependencies:
   integration_test:
